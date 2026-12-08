@@ -1,10 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import CatalogImageManager from "./CatalogImageManager";
 import { getCatalogImages, formatCatalogPrice } from "@/lib/catalog-media";
 import { HOME_SECTION_META } from "@/lib/home-content";
 import { ANIMATOR_AUDIENCES, ANIMATOR_AGE_GROUPS, type AnimatorAgeGroup, type AnimatorAudience } from "@/lib/animator-filters";
+
+const NewYearAdmin = dynamic(() => import("@/features/new-year/NewYearAdmin"));
 
 type EntityType =
   | "animators"
@@ -13,7 +16,8 @@ type EntityType =
   | "master-classes"
   | "additional-services"
   | "gallery"
-  | "home-content";
+  | "home-content"
+  | "new-year";
 
 type BaseEntity = {
   id: number;
@@ -53,9 +57,11 @@ type EntityConfig = {
   multipleImages?: boolean;
   isGallery?: boolean;
   isHomeContent?: boolean;
+  isSeasonal?: boolean;
 };
 
 const ENTITY_CONFIG: Record<EntityType, EntityConfig> = {
+  "new-year": { title: "Новый год 2027", priceField: null, hasDuration: false, hasAge: false, isSeasonal: true },
   animators: { title: "Аниматоры", priceField: "pricePerHour", hasDuration: false, hasAge: false },
   quests: { multipleImages: true, title: "Квесты", priceField: "price", hasDuration: true, hasAge: true },
   shows: { multipleImages: true, title: "Шоу-программы", priceField: "price", hasDuration: true, hasAge: false },
@@ -1199,7 +1205,7 @@ export default function AdminPage() {
 
   const fetchData = useCallback(async () => {
     if (!authenticated) return;
-    if (ENTITY_CONFIG[activeTab].isHomeContent) {
+    if (ENTITY_CONFIG[activeTab].isHomeContent || ENTITY_CONFIG[activeTab].isSeasonal) {
       setData([]);
       setLoading(false);
       return;
@@ -1300,7 +1306,9 @@ export default function AdminPage() {
           />
         )}
 
-        {config.isHomeContent ? (
+        {config.isSeasonal ? (
+          <NewYearAdmin />
+        ) : config.isHomeContent ? (
           <HomeContentTab />
         ) : (
         <div className="bg-white shadow rounded-lg overflow-hidden">

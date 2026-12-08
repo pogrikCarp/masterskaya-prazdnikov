@@ -32,11 +32,13 @@ import {
   WORKSHOPS_SECTION,
 } from "@/lib/home-content";
 import { getHomeSections } from "@/lib/home-content.server";
+import { getPublicNewYear } from "@/features/new-year/server";
+import NewYearBanner from "@/features/new-year/NewYearBanner";
 
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const sections = await getHomeSections();
+  const [sections, newYear] = await Promise.all([getHomeSections(), getPublicNewYear()]);
   const gallerySection = sections[GALLERY_SECTION] ?? {
     key: GALLERY_SECTION,
     title: "Посмотрите, как проходит праздник",
@@ -46,7 +48,9 @@ export default async function HomePage() {
 
   return (
     <SiteShell showHeader={false}>
-      <HeroSection section={sections[HERO_SECTION]} />
+      <HeroSection section={sections[HERO_SECTION]}>
+        {newYear ? <NewYearBanner content={newYear} /> : null}
+      </HeroSection>
 
       <div id="about" className="scroll-mt-24" />
       <PremiumParallaxWaveSection
