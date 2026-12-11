@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { buttonClassName } from "./Button";
 import { SITE_PHONE_DISPLAY, SITE_PHONE_HREF, SITE_REQUEST_TG_URL } from "../content/contacts";
@@ -15,10 +15,14 @@ export default function RequestForm({
   variant = "full",
   autoFocus = false,
   initialMessage = "",
+  requestContext = "",
+  children,
 }: {
   variant?: "full" | "short";
   autoFocus?: boolean;
   initialMessage?: string;
+  requestContext?: string;
+  children?: ReactNode;
 }) {
   const [formData, setFormData] = useState({
     name: "",
@@ -48,6 +52,7 @@ export default function RequestForm({
       "Здравствуйте! Хочу заказать праздник.",
       `Имя: ${formData.name.trim()}`,
       `Телефон: ${formData.phone.trim()}`,
+      requestContext.trim(),
       formData.message.trim() ? `Пожелания: ${formData.message.trim()}` : "",
       `Страница: ${window.location.origin}${window.location.pathname}`,
     ].filter(Boolean).join("\n");
@@ -56,6 +61,7 @@ export default function RequestForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      {children}
       <div>
         <label htmlFor={`name-${variant}`} className={labelClass}>
           Ваше имя

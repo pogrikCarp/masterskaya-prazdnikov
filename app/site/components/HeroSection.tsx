@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import Container from "./Container";
 import AnimatedBackground from "./AnimatedBackground";
 import GlassHeader from "./GlassHeader";
@@ -61,8 +61,10 @@ function splitTitle(title: string): string[] {
 
 export default function HeroSection({
   section = DEFAULT_HOME_CONTENT[HERO_SECTION],
+  children,
 }: {
   section?: HomeSectionContent;
+  children?: ReactNode;
 }) {
   const leftMascotRef = useRef<HTMLDivElement | null>(null);
   const rightMascotRef = useRef<HTMLDivElement | null>(null);
@@ -448,6 +450,8 @@ export default function HeroSection({
                 Подобрать программу
               </Button>
             </motion.div>
+
+            {children}
 
             <motion.div
               initial={{ opacity: 0, y: 12 }}

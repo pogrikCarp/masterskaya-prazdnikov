@@ -151,6 +151,16 @@ model HomeCard {
   @@index([sectionKey, order])
 }
 
+// Изолированные сезонные модули. Выключение не удаляет содержимое.
+model SeasonalModule {
+  key       String   @id
+  enabled   Boolean  @default(false)
+  content   Json
+  revision  Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 // Администраторы
 model Admin {
   id          Int      @id @default(autoincrement())

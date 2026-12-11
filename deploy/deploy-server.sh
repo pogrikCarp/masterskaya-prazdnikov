@@ -48,6 +48,9 @@ npm run db:normalize-uploads
 echo "==> Syncing approved homepage copy"
 npm run db:sync-home-copy
 
+echo "==> Preparing approved New Year campaign (preserving existing settings)"
+npm run db:seed-new-year
+
 echo "==> Running lint"
 npm run lint
 
